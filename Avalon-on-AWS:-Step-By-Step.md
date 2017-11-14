@@ -25,7 +25,7 @@ These steps will prepare your account to set up and run a Samvera stack and an A
 
 7. Clone the [avalon-aws repo](https://github.com/avalonmediasystem/avalon-aws.git). Run `rake audit_solution_stacks` to ensure that the SolutionStackName specified in the templates points to a currently supported version, e.g. "64bit Amazon Linux 2017.03 v2.6.3 running Tomcat 8 Java 8". Follow the rake task's suggestions to make necessary changes to the template files.
 
-8. Create a public S3 bucket. Upload the latest [Avalon zip file](https://github.com/avalonmediasystem/avalon/archive/develop.zip). Upload the CloudFormation script and the Solr, Zookeeper and Fedora binaries. Alternatively, you can clone or use the [`iu-east1-avalon`](https://s3.console.aws.amazon.com/s3/buckets/iu-east1-deploy/) bucket directly.
+8. Create a public S3 bucket, with versioning enabled. Upload the latest [Avalon zip file](https://github.com/avalonmediasystem/avalon/archive/develop.zip). Upload the CloudFormation script and the Solr, Zookeeper and Fedora binaries. Alternatively, you can clone or use the [`iu-east1-avalon`](https://s3.console.aws.amazon.com/s3/buckets/iu-east1-deploy/) bucket directly.
 
 9. Create an S3 bucket to store Fedora's binary artifacts. 
 
@@ -87,3 +87,11 @@ These steps will prepare your account to set up and run a Samvera stack and an A
 When the deployment fails, you'll need to clean out everything before you can deploy again. Generally, CloudFormation does a good job of cleaning up resources it created, but some will need to be deleted manually:
 1. In CloudFormation, first Disable, and, later, Delete any endpoints created by the Avalon stack.
 2. In S3, delete newly created S3 buckets, including the masterfiles and derivatives buckets.
+
+## Changing Avalon configuration
+
+Config change can be made through the environment variables in Elastic Beanstalk's [Software Configuration section](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customize-containers.html).
+
+## Deploying new Avalon release
+
+Avalon can be updated easily by overwriting the zip file in the deploy bucket. A triggered S3 event will tell the [CodePipeline](https://console.aws.amazon.com/codepipeline/home?region=us-east-1) to pick up and deploy this zip file to Elasic Beanstalk's web and worker environments.
