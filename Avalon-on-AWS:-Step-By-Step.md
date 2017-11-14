@@ -31,6 +31,8 @@ These steps will prepare your account to set up and run a Samvera stack and an A
 
 ## Using CloudFormation
 
+### Deploying the stacks
+
 1. Install the [AWS CLI](https://aws.amazon.com/cli). Run `aws configure` to [setup your region and access key](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) 
 
 2. Create an `infrastructure.json` file, this will contain the parameters required for standing up your infrastructure stack:
@@ -82,7 +84,7 @@ These steps will prepare your account to set up and run a Samvera stack and an A
 5. Install the Avalon stack, only after the infrastructure stack has fully deployed
 `aws cloudformation create-stack --stack-name avalon-stack --template-body https://s3.amazonaws.com/iu-east1-deploy/cloudformation/infrastructure/current/templates/avalon/application.yaml --capabilities CAPABILITY_IAM --parameters file://./avalon.json`
 
-## Cleaning up the stacks
+### Cleaning up the stacks
 
 When a stack deployment fails, you'll need to clean out everything before you can deploy again. Generally, CloudFormation does a good job of cleaning up resources it created, but some will need to be deleted manually:
 1. In CloudFormation, first Disable, and, later, Delete any endpoints created by the Avalon stack.
@@ -92,6 +94,10 @@ When a stack deployment fails, you'll need to clean out everything before you ca
 
 Config changes can be made through the environment variables in Elastic Beanstalk's [Software Configuration section](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customize-containers.html).
 
-## Deploying new Avalon release
+## Deploying new Avalon releases
 
 Avalon can be updated easily by overwriting the avalon.zip file in the deploy bucket. A triggered S3 event will tell [CodePipeline](https://console.aws.amazon.com/codepipeline/home?region=us-east-1) to pick up and deploy this zip file to Elasic Beanstalk's web and worker environments.
+
+## VPN
+
+An OpenVPN has been created to allow easy access to the VPCs in the stack. Point your browser to `http://vpn.my-infrastructure.mydomain.com`, login with your previously chosen username and password, and download the OpenVPN client. After connecting to the VPN, you'll be able to SSH into your EC2 instances using your EC2 key.
