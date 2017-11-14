@@ -84,14 +84,14 @@ These steps will prepare your account to set up and run a Samvera stack and an A
 
 ## Cleaning up the stacks
 
-When the deployment fails, you'll need to clean out everything before you can deploy again. Generally, CloudFormation does a good job of cleaning up resources it created, but some will need to be deleted manually:
+When a stack deployment fails, you'll need to clean out everything before you can deploy again. Generally, CloudFormation does a good job of cleaning up resources it created, but some will need to be deleted manually:
 1. In CloudFormation, first Disable, and, later, Delete any endpoints created by the Avalon stack.
 2. In S3, delete newly created S3 buckets, including the masterfiles and derivatives buckets.
 
-## Changing Avalon configuration
+## Configuring Avalon
 
-Config change can be made through the environment variables in Elastic Beanstalk's [Software Configuration section](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customize-containers.html).
+Config changes can be made through the environment variables in Elastic Beanstalk's [Software Configuration section](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customize-containers.html).
 
 ## Deploying new Avalon release
 
-Avalon can be updated easily by overwriting the zip file in the deploy bucket. A triggered S3 event will tell the [CodePipeline](https://console.aws.amazon.com/codepipeline/home?region=us-east-1) to pick up and deploy this zip file to Elasic Beanstalk's web and worker environments.
+Avalon can be updated easily by overwriting the avalon.zip file in the deploy bucket. A triggered S3 event will tell [CodePipeline](https://console.aws.amazon.com/codepipeline/home?region=us-east-1) to pick up and deploy this zip file to Elasic Beanstalk's web and worker environments.
