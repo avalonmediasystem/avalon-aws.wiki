@@ -33,7 +33,6 @@ These steps will prepare your account to set up and run a Samvera stack and an A
 
 2. Create an `infrastructure.json` file, this will contain the parameters required for standing up your infrastructure stack:
 ```
-Stack name: e.g. "slee"`
 S3Bucket: "nul-repo-deploy"
 S3BucketEB: "nul-repo-deploy"
 KeyName: e.g. "devops"
@@ -44,5 +43,5 @@ VpnUser: e.g. "repoadmin" (Note, there may be a bug in OpenVPN if the user name 
 VpnPassword: e.g. "MyNiftyPassword"
 FcrepoBinaryBucket: e.g. "nul-devopsbucket"
 FcrepoDatabasePassword: e.g. "MyNiftyPassword"
-StackName: e.g. "slee" Click "Next" Tags: Select the IAM key created in step 2 and then click the "+" symbol to create corresponding Tags Click "Next" Check the "I acknowledge that AWS CloudFormation might creat IAM recourses with custom names." box. Click "Create"
+StackName: e.g. "slee"
 ```
