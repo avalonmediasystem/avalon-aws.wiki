@@ -12,7 +12,7 @@ Avalon in AWS is an attempt to build a fast, redundant, scalable Avalon solution
 
 **Elastic Transcoder** is a transcoding piping line. It allows us to efficiently transcode video. Each as each transcode request is an api call which returns a transcoded derivative. This allows us to scaleup rapidly. 
 
-**Amazon Cloudfront** is a edge cache and streaming solution for static media files. Using Amazon Cloudfront as part of our Avalon solution effectively means we do not have to host or maintain a separate wowza service. In addition, as an edge cache it gets data close to users whether they're at NU or Qatar. Cloudfront streams both HLS and RTMP derivatives. 
+**Amazon Cloudfront** is a edge cache and streaming solution for static media files. Using Amazon Cloudfront as part of our Avalon solution effectively means we do not have to host or maintain a separate wowza service. In addition, as an edge cache it gets data close to users providing a better experience. Cloudfront streams both HLS and RTMP derivatives. 
 
 **Elastic Beanstalk** an auto-scaled set of ec2 instances and loadbalancers. Using EBS, we are able to scale at will to compensate for load and spin down when necessary to conserve money. This will mean a considerably better experience for end users. 
 
