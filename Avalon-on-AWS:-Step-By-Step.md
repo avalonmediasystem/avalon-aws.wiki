@@ -87,7 +87,7 @@ These steps will prepare your account to set up and run a Samvera stack and an A
 ### Cleaning up the stacks
 
 When a stack deployment fails, you'll need to clean out everything before you can deploy again. Generally, CloudFormation does a good job of cleaning up resources it created, but some will need to be deleted manually:
-1. In CloudFormation, first Disable, and, later, Delete any endpoints created by the Avalon stack.
+1. In CloudFront, first Disable, and, later, Delete any endpoints created by the Avalon stack.
 2. In S3, delete newly created S3 buckets, including the masterfiles and derivatives buckets.
 
 ## Configuring Avalon
