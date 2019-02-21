@@ -94,6 +94,10 @@ When a stack deployment fails, you'll need to clean out everything before you ca
 
 Config changes can be made through the environment variables in Elastic Beanstalk's [Software Configuration section](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customize-containers.html).
 
+### Using CloudFront secured streaming
+
+Configure the Avalon player so that hls.js includes authenticating cookies in its requests https://github.com/nulib/avalon/commit/94cd48565eafda6d50bc8bd78e303afb604ec7c4
+
 ## Deploying new Avalon releases
 
 Avalon can be updated easily by overwriting the avalon.zip file in the deploy bucket. A triggered S3 event will tell [CodePipeline](https://console.aws.amazon.com/codepipeline/home?region=us-east-1) to pick up and deploy this zip file to Elasic Beanstalk's web and worker environments.
